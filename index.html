@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3ef">
+  <title>헬리코박터 제균치료 일정 및 요소호기검사 안내</title>
+  <style>
+    :root {
+      --ink: #273a3b;
+      --muted: #617274;
+      --mint-50: #f3fbf8;
+      --mint-100: #dff3ef;
+      --mint-200: #b9dfd8;
+      --mint-600: #327d77;
+      --mint-800: #235d59;
+      --violet-50: #f7f5fc;
+      --violet-100: #ebe6f7;
+      --violet-300: #c8bce7;
+      --violet-600: #7563ad;
+      --violet-800: #52447f;
+      --coral: #db665f;
+      --cream: #fff5d9;
+      --line: #dbe6e4;
+      --white: #ffffff;
+      --shadow: 0 12px 36px rgba(43, 72, 74, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(185, 223, 216, 0.55), transparent 28rem),
+        linear-gradient(180deg, #fbfdfc 0%, #f5f8f8 100%);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100% - 32px, 1040px);
+      margin: 24px auto 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      padding: 34px 34px 30px;
+      border: 1px solid var(--mint-200);
+      border-radius: 28px 28px 14px 14px;
+      background: linear-gradient(135deg, #edf9f5 0%, #d8efea 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -110px;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .brand-lockup {
+      position: absolute;
+      z-index: 3;
+      top: 22px;
+      right: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(50, 125, 119, 0.18);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #687273;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      backdrop-filter: blur(4px);
+    }
+
+    .brand-lockup img {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--mint-800);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+      margin: 16px 0 8px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0;
+      color: #496466;
+      font-size: 17px;
+    }
+
+    .stomach-mark {
+      position: absolute;
+      z-index: 1;
+      right: 44px;
+      bottom: 28px;
+      width: 142px;
+      height: 142px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(50, 125, 119, 0.2);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .stomach-mark svg { width: 92px; height: 92px; }
+
+    .jump-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 28px;
+    }
+
+    .jump-links a {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #41595b;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 5px 16px rgba(43, 72, 74, 0.05);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .info-card {
+      padding: 24px;
+      border: 1px solid var(--mint-200);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 24px rgba(43, 72, 74, 0.06);
+    }
+
+    .info-card h2 {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 7px 15px;
+      border-radius: 0 999px 999px 0;
+      background: var(--mint-600);
+      color: white;
+      font-size: 20px;
+      letter-spacing: -0.025em;
+    }
+
+    .info-card p { margin: 0 0 10px; }
+    .info-card p:last-child { margin-bottom: 0; }
+
+    .risk-remains {
+      color: var(--coral);
+      font-weight: 850;
+    }
+
+    .caution-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .caution-list li {
+      position: relative;
+      padding-left: 27px;
+      color: #405759;
+      font-size: 14px;
+    }
+
+    .caution-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    .caution-list strong { color: #2e4446; }
+
+    .adverse-box {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border: 1px solid #f0d5cd;
+      border-radius: 14px;
+      background: #fff6f3;
+      color: #6e4b47;
+      font-size: 13px;
+    }
+
+    .adverse-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #984b44;
+      font-size: 15px;
+    }
+
+    .jump-links a:focus-visible,
+    .jump-links a:hover {
+      outline: none;
+      border-color: var(--mint-600);
+      color: var(--mint-800);
+      transform: translateY(-1px);
+    }
+
+    .section-shell {
+      padding: 26px;
+      border: 1px solid var(--mint-200);
+      border-radius: 16px;
+      background: var(--mint-50);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(23px, 4vw, 31px);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    .title-tab {
+      flex: 0 0 auto;
+      padding: 7px 16px;
+      border-radius: 0 999px 999px 0;
+      background: var(--mint-600);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .path-card {
+      scroll-margin-top: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 22px 20px 20px;
+      border: 1px solid #d7e5e2;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(43, 72, 74, 0.06);
+    }
+
+    .step-number {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--mint-100);
+      color: var(--mint-800);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .path-card h3 {
+      margin: 15px 0 4px;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+
+    .for-whom {
+      min-height: 48px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rate {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff5f3;
+      color: #8c3d38;
+    }
+
+    .rate span { font-size: 13px; font-weight: 800; }
+    .rate strong { color: var(--coral); font-size: 24px; line-height: 1; }
+
+    .treatment-box {
+      margin-bottom: 18px;
+      padding: 14px;
+      border: 1px solid #eadfbf;
+      border-radius: 14px;
+      background: var(--cream);
+      font-size: 14px;
+    }
+
+    .treatment-box strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #6a5525;
+      font-size: 15px;
+    }
+
+    .antibiotic-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 12px;
+      padding: 7px 11px;
+      border: 1px solid #c9ddd9;
+      border-radius: 999px;
+      background: #eef8f5;
+      color: var(--mint-800);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .antibiotic-count b { font-size: 17px; }
+
+    .regimen-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 12px;
+    }
+
+    .regimen-facts .antibiotic-count { margin: 0; }
+
+    .dose-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1px solid #ddd2ef;
+      border-radius: 999px;
+      background: #f5f1fb;
+      color: var(--violet-800);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .dose-count b { font-size: 17px; }
+
+    .mini-timeline {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      align-items: center;
+      margin-top: auto;
+      color: #526567;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .mini-timeline .node {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      padding: 7px 5px;
+      border: 1px solid #dbe7e5;
+      border-radius: 11px;
+      background: #f8fbfa;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .mini-timeline .arrow {
+      color: var(--mint-600);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .special-note {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--mint-600);
+      border-radius: 8px 14px 14px 8px;
+      background: #e9f5f2;
+      color: #3b5e5d;
+      font-size: 14px;
+    }
+
+    .success-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .ubt-shell {
+      margin-top: 24px;
+      padding: 26px;
+      border: 1px solid var(--violet-300);
+      border-radius: 16px;
+      background: var(--violet-50);
+      box-shadow: var(--shadow);
+    }
+
+    .ubt-shell .title-tab { background: var(--violet-600); }
+
+    .ubt-intro {
+      margin: -6px 0 20px;
+      color: #655d7c;
+    }
+
+    .ubt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ubt-card {
+      padding: 18px;
+      border: 1px solid #ded7ee;
+      border-radius: 18px;
+      background: white;
+    }
+
+    .ubt-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 13px;
+      background: var(--violet-100);
+      color: var(--violet-800);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .ubt-card h3 {
+      margin: 0 0 7px;
+      color: var(--violet-800);
+      font-size: 18px;
+    }
+
+    .ubt-card p { margin: 0; color: #5e5870; font-size: 15px; }
+    .ubt-card strong { color: var(--coral); }
+
+    .message-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: var(--violet-100);
+      color: #534b6d;
+      font-size: 14px;
+    }
+
+    .message-box .icon { flex: 0 0 auto; font-size: 20px; }
+    .message-box p { margin: 0; }
+
+    .ppi-alert {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 17px 18px;
+      border: 1px solid #efc2b9;
+      border-radius: 16px;
+      background: #fff4f1;
+      color: #684844;
+    }
+
+    .ppi-alert .alert-icon {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #f7d8d1;
+      color: #9c4840;
+      font-weight: 900;
+    }
+
+    .ppi-alert p { margin: 0; font-size: 14px; }
+
+    .ppi-alert strong { color: #a3443d; }
+
+    footer {
+      padding: 24px 8px 0;
+      color: #738184;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 820px) {
+      .stomach-mark { right: 26px; width: 112px; height: 112px; }
+      .stomach-mark svg { width: 74px; height: 74px; }
+      .hero { padding-right: 150px; }
+      .paths { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .path-card { min-height: auto; }
+      .for-whom { min-height: auto; }
+      .special-note { grid-column: auto; }
+    }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 20px, 1040px); margin-top: 10px; }
+      .hero { min-height: auto; padding: 26px 22px 122px; border-radius: 22px 22px 12px 12px; }
+      .brand-lockup {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: fit-content;
+        margin: -8px 0 15px auto;
+      }
+      .hero p { font-size: 15px; }
+      .stomach-mark { right: 20px; bottom: 16px; width: 92px; height: 92px; }
+      .stomach-mark svg { width: 62px; height: 62px; }
+      .jump-links { grid-template-columns: 1fr; gap: 7px; margin: 12px 0 20px; }
+      .jump-links a { min-height: 44px; justify-content: flex-start; padding-left: 16px; }
+      .section-shell, .ubt-shell { padding: 18px 14px; }
+      .section-title { align-items: flex-start; flex-direction: column-reverse; gap: 8px; }
+      .title-tab { border-radius: 999px; }
+      .path-card { padding: 19px 16px; }
+      .ubt-grid { grid-template-columns: 1fr; }
+      .mini-timeline { grid-template-columns: 1fr 24px 1fr 24px 1fr; font-size: 11px; }
+      .mini-timeline .node { min-height: 56px; padding-inline: 3px; }
+      .success-note { text-align: left; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      .hero, .section-shell, .ubt-shell { box-shadow: none; break-inside: avoid; }
+      .jump-links { display: none; }
+      .paths { grid-template-columns: repeat(3, 1fr); }
+      .path-card, .ubt-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand-lockup" aria-label="삼모라인내과의원">
+        <img src="data:image/png;base64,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" alt="">
+        <span>삼모라인내과의원</span>
+      </div>
+      <span class="eyebrow">2026 개정 가이드라인 반영</span>
+      <h1>헬리코박터<br>제균치료 일정 안내</h1>
+      <p>처방받은 약을 정해진 기간 동안 빠짐없이 복용하고, 치료가 끝난 뒤 반드시 요소호기검사로 제균 여부를 확인하세요.</p>
+      <div class="stomach-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M47 19c9 2 13 11 11 21-1 8 1 12 8 12 12 0 12-17 10-26 14 8 24 24 22 41-2 24-19 36-38 36-21 0-36-13-37-34-1-13 6-20 15-23 8-3 12-10 9-27Z" fill="#ef9c91" stroke="#c9655c" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="79" cy="69" r="23" fill="#fff" stroke="#327d77" stroke-width="3"/>
+          <path d="M70 62c4-4 10-3 12 1 2 5-1 9-6 10-5 0-9-3-8-7 0-2 1-3 2-4Zm17 8c3-2 7-1 8 2 2 4 0 7-4 9-4 1-7-1-8-5-1-2 1-5 4-6Z" fill="#327d77"/>
+          <path d="m67 58-5-5m3 8-7-1m22 17-3 7m7-9 5 5" stroke="#327d77" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="info-grid" aria-label="헬리코박터 제균치료 설명과 주의사항">
+      <article class="info-card">
+        <h2>헬리코박터 제균이란?</h2>
+        <p>헬리코박터는 위점막의 표면에 붙어서 서식하는 균으로, 이를 항생제를 이용하여 치료하는 것을 제균이라고 합니다.</p>
+        <p>치료 후, <strong>소화성 궤양 예방과 위암 발생 저하</strong>를 기대합니다.</p>
+        <p class="risk-remains">치료로 없어지지는 않습니다.</p>
+      </article>
+
+      <article class="info-card">
+        <h2>주의사항</h2>
+        <ul class="caution-list">
+          <li>개인차가 크지만 약 복용 중 <strong>속 쓰림, 구역감, 설사, 복통, 쓴 입맛, 불면</strong> 등의 증상이 있을 수 있으나 심하지 않은 경우 그대로 복용합니다.</li>
+          <li><strong>발진, 두드러기, 다량의 설사, 호흡곤란, 혈변</strong> 등의 증상이 있을 시 약 복용을 중단하십시오.</li>
+          <li><strong>금주하셔야 합니다.</strong></li>
+        </ul>
+        <div class="adverse-box">
+          <strong>부작용은 얼마나 흔한가요?</strong>
+          가벼운 부작용은 대략 30~40%에서 보고됩니다. 비스무트 4제요법의 중등도 이상 부작용은 약 6.5%이며, 심각한 부작용은 약 0.1% 미만으로 매우 드뭅니다. 치료법과 개인 상태에 따라 차이가 있습니다.
+        </div>
+      </article>
+    </section>
+
+    <nav class="jump-links" aria-label="치료 유형 바로가기">
+      <a href="#tested">내성검사에서 내성이 없는 분</a>
+      <a href="#not-tested">내성검사를 시행하지 않은 분</a>
+      <a href="#second-line">내성 확인 또는 1차 치료 실패</a>
+    </nav>
+
+    <section class="section-shell" aria-labelledby="schedule-title">
+      <div class="section-title">
+        <h2 id="schedule-title">치료 일정 안내</h2>
+        <span class="title-tab">나에게 해당하는 치료를 확인하세요</span>
+      </div>
+
+      <div class="paths">
+        <article class="path-card" id="tested">
+          <span class="step-number">01</span>
+          <h3>내성검사에서 내성이 없는 분</h3>
+          <p class="for-whom">검사 결과에 맞춰 꼭 필요한 항생제만 사용하는 맞춤치료입니다.</p>
+          <div class="rate"><span>예상 제균 성공률</span><strong>약 88~90%</strong></div>
+          <div class="regimen-facts">
+            <div class="antibiotic-count">사용하는 항생제 <b>2종</b></div>
+            <div class="dose-count">복용 횟수 <b>하루 2번</b></div>
+          </div>
+          <div class="treatment-box">
+            <strong>내성검사 후 1차 치료</strong>
+            7일 클래리스로마이신 3제요법<br>
+            위산억제제와 항생제 2종을 복용합니다.
+          </div>
+          <div class="mini-timeline" aria-label="치료 후 요소호기검사 일정">
+            <span class="node">약 복용<br>7일 또는 10일</span>
+            <span class="arrow">›</span>
+            <span class="node">치료 후<br>6~8주</span>
+            <span class="arrow">›</span>
+            <span class="node">요소호기<br>검사</span>
+          </div>
+        </article>
+
+        <article class="path-card" id="not-tested">
+          <span class="step-number">02</span>
+          <h3>내성검사를 시행하지 않은 분</h3>
+          <p class="for-whom">내성검사 없이 권고되는 여러 약을 함께 복용하는 치료입니다.</p>
+          <div class="rate"><span>예상 제균 성공률</span><strong>약 84~85%</strong></div>
+          <div class="regimen-facts">
+            <div class="antibiotic-count">사용하는 항생제 <b>3종</b></div>
+            <div class="dose-count">복용 횟수 <b>하루 2번</b></div>
+          </div>
+          <div class="treatment-box">
+            <strong>내성검사 미시행 1차 치료</strong>
+            10일 동시요법<br>
+            처방받은 약을 하루도 빠짐없이 복용하세요.
+          </div>
+          <div class="mini-timeline" aria-label="치료 후 요소호기검사 일정">
+            <span class="node">약 복용<br>10일</span>
+            <span class="arrow">›</span>
+            <span class="node">치료 후<br>6~8주</span>
+            <span class="arrow">›</span>
+            <span class="node">요소호기<br>검사</span>
+          </div>
+        </article>
+
+        <article class="path-card" id="second-line">
+          <span class="step-number">03</span>
+          <h3>내성 확인 또는 1차 치료 실패</h3>
+          <p class="for-whom">내성검사에서 내성이 확인되었거나, 1차 치료 후 균이 남아 있는 경우입니다.</p>
+          <div class="rate"><span>예상 제균 성공률</span><strong>약 86~88%</strong></div>
+          <div class="regimen-facts">
+            <div class="antibiotic-count">사용하는 항생제 <b>2종</b></div>
+            <div class="dose-count">복용 횟수 <b>하루 4번</b></div>
+          </div>
+          <div class="treatment-box">
+            <strong>비스무트 4제요법</strong>
+            14일 치료<br>
+            항생제 2종과 비스무트제, 위산억제제를 복용합니다.<br>
+            전체 치료 일정은 하루 4번입니다.<br>
+            구성 약제별 세부 복용법은 처방전을 확인해 주세요.<br>
+            이전 치료 내용에 따라 처방이 달라질 수 있습니다.
+          </div>
+          <div class="mini-timeline" aria-label="치료 후 요소호기검사 일정">
+            <span class="node">약 복용<br>14일</span>
+            <span class="arrow">›</span>
+            <span class="node">치료 후<br>6~8주</span>
+            <span class="arrow">›</span>
+            <span class="node">요소호기<br>검사</span>
+          </div>
+        </article>
+
+        <p class="special-note"><strong>꼭 확인해 주세요.</strong> 표시된 항생제 개수는 하루에 먹는 알약 수가 아니라 치료에 포함된 항생제의 종류 수입니다. 비스무트 4제요법은 하루 4회 복용 일정이며, 구성 약제별 세부 복용법은 처방전을 따라 주세요. 1차 치료에서 이미 비스무트 4제요법을 사용했거나 두 차례 이상 제균에 실패한 경우에는 의료진이 이전 약과 내성검사 결과를 확인하여 다음 치료를 결정합니다.</p>
+      </div>
+
+      <p class="success-note">* 성공률은 국내외 연구 결과에 따른 대략적인 수치이며, 항생제 내성·복약 상태·개인 상태에 따라 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="ubt-shell" aria-labelledby="ubt-title">
+      <div class="section-title">
+        <h2 id="ubt-title">요소호기검사(UBT) 안내</h2>
+        <span class="title-tab">치료가 끝난 뒤 꼭 확인하세요</span>
+      </div>
+      <p class="ubt-intro">숨을 불어 헬리코박터균이 없어졌는지 확인하는 검사입니다.</p>
+
+      <div class="ubt-grid">
+        <article class="ubt-card">
+          <span class="ubt-icon" aria-hidden="true">①</span>
+          <h3>검사 시기</h3>
+          <p>치료 후 <strong>약 6~8주째</strong> 검사를 시행합니다.</p>
+        </article>
+        <article class="ubt-card">
+          <span class="ubt-icon" aria-hidden="true">②</span>
+          <h3>검사 전 준비</h3>
+          <p>검사 전 <strong>4시간 금식</strong>해 주세요.<br>물·껌·담배도 포함됩니다.</p>
+        </article>
+        <article class="ubt-card">
+          <span class="ubt-icon" aria-hidden="true">③</span>
+          <h3>결과 확인</h3>
+          <p>검사 결과 확인까지 <strong>약 1주일</strong>이 소요됩니다.</p>
+        </article>
+        <div class="ppi-alert">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <p><strong>PPI 계열 위산억제제를 복용하면 검사 결과가 거짓 음성으로 나올 수 있습니다.</strong><br>PPI는 검사 2주 전부터 중단하는 것이 권고되지만, 임의로 중단하지 말고 처방 의료진과 먼저 상의해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="message-box">
+        <span class="icon" aria-hidden="true">✉</span>
+        <p>검사 예정일 며칠 전에 안내 문자가 발송됩니다. 휴대전화 설정에 따라 문자가 스팸으로 분류될 수 있으니 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>처방받은 약과 병원에서 안내받은 내용이 이 화면보다 우선합니다.</strong></p>
+      <p>근거: 2025 개정 헬리코박터 파일로리 감염 진단 및 치료 가이드라인(2026년 발표), ACG 2024 진료지침</p>
+    </footer>
+  </main>
+</body>
+</html>
